@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color AI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <button id="close-sidebar-btn" class="sidebar-toggle-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="logo">
+                <i class="fa-solid fa-sparkles logo-icon"></i>
+                <h2>COLOR AI</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item" data-view="profile">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" id="logout-btn" style="margin-top: auto;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="logo small">
+                     <i class="fa-solid fa-sparkles logo-icon"></i>
+                     <h2>COLOR AI</h2>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="open-sidebar-btn" class="sidebar-toggle-btn" style="display: none;"><i class="fa-solid fa-bars"></i></button>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="notification" id="theme-toggle" title="Toggle Light/Dark Mode">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notification">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge"></span>
+                    </div>
+                    <div class="user-profile" id="user-avatar">
+                        --
+                    </div>
+                </div>
+            </header>
+
+            <!-- Auth View -->
+            <div id="auth-view" class="view-section active">
+                <div class="auth-container card">
+                    <div class="auth-toggle">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+                    
+                    <form id="login-form" class="auth-form active">
+                        <h2>Welcome Back</h2>
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn primary-btn glow-btn auth-submit">LOGIN</button>
+                        <p class="auth-error" id="login-error"></p>
+                    </form>
+
+                    <form id="register-form" class="auth-form">
+                        <h2>Create Account</h2>
+                        <div class="input-group">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="register-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="register-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="register-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn primary-btn glow-btn auth-submit">REGISTER</button>
+                        <p class="auth-error" id="register-error"></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-section" style="display: none;">
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                
+                <!-- Hero Banner -->
+                <div class="card hero-banner">
+                    <div class="hero-content">
+                        <h2>DISCOVER YOUR PERFECT COLORS WITH AI</h2>
+                        <button class="btn primary-btn glow-btn">START ANALYSIS</button>
+                    </div>
+                    <div class="hero-image">
+                        <!-- Placeholder for the woman image -->
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Model" />
+                    </div>
+                </div>
+
+                <!-- Recommended Color Palette -->
+                <div class="card color-palette-card">
+                    <div class="card-header">
+                        <h3>RECOMMENDED COLOR PALETTE</h3>
+                        <span class="dropdown">HEX <i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="palette-swatches">
+                        <div class="swatch-item">
+                            <div class="color-box" style="background-color: #E9C46A;"></div>
+                            <span class="color-code">#E9C46A</span>
+                        </div>
+                        <div class="swatch-item">
+                            <div class="color-box" style="background-color: #F4A261;"></div>
+                            <span class="color-code">#F4A261</span>
+                        </div>
+                        <div class="swatch-item">
+                            <div class="color-box" style="background-color: #E76F51;"></div>
+                            <span class="color-code">#E76F51</span>
+                        </div>
+                        <div class="swatch-item">
+                            <div class="color-box" style="background-color: #2A9D8F;"></div>
+                            <span class="color-code">#2A9D8F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Photo -->
+                <div class="card upload-card dashed-border">
+                    <div class="upload-content">
+                        <i class="fa-solid fa-camera upload-icon"></i>
+                        <h3>UPLOAD YOUR PHOTO</h3>
+                        <p>For facial image as needed<br>for analysis.</p>
+                        <div class="upload-actions" style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button class="btn secondary-btn glow-btn" id="browse-file-btn">BROWSE FILE</button>
+                            <button class="btn secondary-btn glow-btn" id="open-camera-btn" style="border-color: var(--accent-cyan); color: var(--accent-cyan);"><i class="fa-solid fa-video"></i> CAMERA</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Run AI Analysis (Wide button card) -->
+                <div class="card run-analysis-card">
+                    <button class="btn primary-btn large-btn glow-btn">RUN AI ANALYSIS</button>
+                </div>
+
+                <!-- Clothing Color Recommendations -->
+                <div class="card clothing-recs-card">
+                    <h3>CLOTHING COLOR RECOMMENDATIONS</h3>
+                    <div class="clothing-items">
+                        <div class="clothing-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&auto=format&fit=crop&q=60" alt="Coat" />
+                            </div>
+                            <div class="mini-palette">
+                                <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                <div class="mini-swatch" style="background-color: #2A9D8F;"></div>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200&auto=format&fit=crop&q=60" alt="Sweater" />
+                            </div>
+                            <div class="mini-palette">
+                                <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                <div class="mini-swatch" style="background-color: #E76F51;"></div>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=200&auto=format&fit=crop&q=60" alt="Shirt" />
+                            </div>
+                            <div class="mini-palette">
+                                <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                <div class="mini-swatch" style="background-color: #E76F51;"></div>
+                            </div>
+                        </div>
+                        <div class="extra-swatches">
+                            <div class="swatch-row">
+                                <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="mini-swatch" style="background-color: #E76F51;"></div>
+                                <div class="mini-swatch" style="background-color: #2A9D8F;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Analysis Results -->
+                <div class="card results-card">
+                    <h3>AI ANALYSIS RESULTS</h3>
+                    <div class="results-content">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-align-left"></i>
+                        </div>
+                        <div class="results-text">
+                            <h4>DETECTED UNDERTONE:</h4>
+                            <span class="highlight">WARM</span>
+                            <p>Detected undertone: warm is a holeriatverromotion warm/vomant's ooxier cllovstter facial nsed nmrlemand and olac analysis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Occasion-Based Looks -->
+                <div class="card occasion-card">
+                    <h3>OCCASION-BASED LOOKS</h3>
+                    <div class="occasion-grid">
+                        <div class="occasion-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&auto=format&fit=crop&q=60" alt="Casual" />
+                            </div>
+                            <span class="label">CASUAL</span>
+                            <div class="mini-palette">
+                                <div class="occ-color-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="occ-color-swatch" style="background-color: #F4A261;"></div>
+                            </div>
+                        </div>
+                        <div class="occasion-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=200&auto=format&fit=crop&q=60" alt="Formal" />
+                            </div>
+                            <span class="label">FORMAL</span>
+                            <div class="mini-palette">
+                                <div class="occ-color-swatch" style="background-color: #264653;"></div>
+                                <div class="occ-color-swatch" style="background-color: #2A9D8F;"></div>
+                            </div>
+                        </div>
+                        <div class="occasion-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=200&auto=format&fit=crop&q=60" alt="Party" />
+                            </div>
+                            <span class="label">PARTY</span>
+                            <div class="mini-palette">
+                                <div class="occ-color-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="occ-color-swatch" style="background-color: #8338EC;"></div>
+                            </div>
+                        </div>
+                        <div class="occasion-item">
+                            <div class="img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200&auto=format&fit=crop&q=60" alt="Traditional" />
+                            </div>
+                            <span class="label">TRADITIONAL</span>
+                            <div class="mini-palette">
+                                <div class="occ-color-swatch" style="background-color: #E9C46A;"></div>
+                                <div class="occ-color-swatch" style="background-color: #E76F51;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+            
+            <!-- Results View -->
+            <div id="results-view" class="view-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Complete</h2>
+                    <button class="btn secondary-btn" id="back-to-dash"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button>
+                </div>
+                <div class="results-layout">
+                    <div class="card result-image-card">
+                        <img id="result-display-img" src="" alt="Analyzed Photo">
+                    </div>
+                    <div class="result-details">
+                        <div class="card results-card large-result">
+                            <h3>AI ANALYSIS RESULTS</h3>
+                            <div class="results-content">
+                                <div class="icon-box">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                </div>
+                                <div class="results-text">
+                                    <h4>DETECTED UNDERTONE:</h4>
+                                    <span class="highlight" id="result-undertone-final">--</span>
+                                    <span id="result-confidence-badge" class="confidence-badge" style="display:none;"></span>
+                                    <p id="result-description-final">Run an analysis to see your results.</p>
+                                    <p id="result-method-note" class="method-note" style="display:none;"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card color-palette-card large-result">
+                            <div class="card-header">
+                                <h3>RECOMMENDED COLOR PALETTE</h3>
+                                <span class="palette-subtitle">Click any swatch to copy hex code</span>
+                            </div>
+                            <div class="palette-swatches" id="result-palette-final">
+                                <!-- Swatches populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-recommendations" style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-top: 24px;">
+                    <!-- Clothing Color Recommendations -->
+                    <div class="card clothing-recs-card">
+                        <h3>CLOTHING COLOR RECOMMENDATIONS</h3>
+                        <div class="clothing-items">
+                            <div class="clothing-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&auto=format&fit=crop&q=60" alt="Coat" />
+                                </div>
+                                <div class="mini-palette">
+                                    <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                    <div class="mini-swatch" style="background-color: #2A9D8F;"></div>
+                                </div>
+                            </div>
+                            <div class="clothing-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200&auto=format&fit=crop&q=60" alt="Sweater" />
+                                </div>
+                                <div class="mini-palette">
+                                    <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                    <div class="mini-swatch" style="background-color: #E76F51;"></div>
+                                </div>
+                            </div>
+                            <div class="clothing-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=200&auto=format&fit=crop&q=60" alt="Shirt" />
+                                </div>
+                                <div class="mini-palette">
+                                    <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                    <div class="mini-swatch" style="background-color: #E76F51;"></div>
+                                </div>
+                            </div>
+                            <div class="extra-swatches">
+                                <div class="swatch-row">
+                                    <div class="mini-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="mini-swatch" style="background-color: #F4A261;"></div>
+                                </div>
+                                <div class="swatch-row">
+                                    <div class="mini-swatch" style="background-color: #E76F51;"></div>
+                                    <div class="mini-swatch" style="background-color: #2A9D8F;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Occasion-Based Looks -->
+                    <div class="card occasion-card">
+                        <h3>OCCASION-BASED LOOKS</h3>
+                        <div class="occasion-grid">
+                            <div class="occasion-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&auto=format&fit=crop&q=60" alt="Casual" />
+                                </div>
+                                <span class="label">CASUAL</span>
+                                <div class="mini-palette">
+                                    <div class="occ-color-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="occ-color-swatch" style="background-color: #F4A261;"></div>
+                                </div>
+                            </div>
+                            <div class="occasion-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=200&auto=format&fit=crop&q=60" alt="Formal" />
+                                </div>
+                                <span class="label">FORMAL</span>
+                                <div class="mini-palette">
+                                    <div class="occ-color-swatch" style="background-color: #264653;"></div>
+                                    <div class="occ-color-swatch" style="background-color: #2A9D8F;"></div>
+                                </div>
+                            </div>
+                            <div class="occasion-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=200&auto=format&fit=crop&q=60" alt="Party" />
+                                </div>
+                                <span class="label">PARTY</span>
+                                <div class="mini-palette">
+                                    <div class="occ-color-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="occ-color-swatch" style="background-color: #8338EC;"></div>
+                                </div>
+                            </div>
+                            <div class="occasion-item">
+                                <div class="img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200&auto=format&fit=crop&q=60" alt="Traditional" />
+                                </div>
+                                <span class="label">TRADITIONAL</span>
+                                <div class="mini-palette">
+                                    <div class="occ-color-swatch" style="background-color: #E9C46A;"></div>
+                                    <div class="occ-color-swatch" style="background-color: #E76F51;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History View -->
+            <div id="history-view" class="view-section" style="display: none;">
+                <div class="results-header" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="margin: 0;">Your Analysis History</h2>
+                    <button class="btn secondary-btn" id="delete-all-history-btn" style="color: #ef4444; border-color: rgba(239,68,68,0.3); display: none;"><i class="fa-solid fa-trash-can"></i> Delete All</button>
+                </div>
+                <div class="history-grid" id="history-container">
+                    <!-- History items populated by JS -->
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="profile-view" class="view-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Your Profile</h2>
+                </div>
+                <div class="card profile-card" style="max-width: 500px; margin: 0 auto; text-align: center; padding: 40px;">
+                    <div class="profile-avatar-large" id="profile-avatar-display" style="width: 100px; height: 100px; border-radius: 50%; background: var(--gradient-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; margin: 0 auto 24px;">
+                        --
+                    </div>
+                    <h3 id="profile-name-display" style="font-size: 24px; margin-bottom: 8px;">User Name</h3>
+                    <p id="profile-email-display" style="color: var(--text-secondary); margin-bottom: 30px;">user@example.com</p>
+                    
+                    <button class="btn secondary-btn" id="profile-logout-btn" style="width: 100%; max-width: 200px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
